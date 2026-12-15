@@ -133,7 +133,12 @@ LLM — разговорный ИИ; координатор — программ
 
 Текущий статус: техническое задание и первичный поиск готового ПО; установщик, код интеграции, закрепление версий и тесты ещё не созданы.
 
+## Продолжение методологии
+Для перехода от исследования к реализации, составления инструкций для новичка и передачи работы следующему ИИ обязательно прочитать актуальную [Goal-to-Execution Methodology (GEM)](https://github.com/denis-linux/methodology/blob/main/goal-to-execution-methodology.md), особенно расширение v0.3. RSD определяет научные возможности, GEM определяет путь их практической реализации. Использовать обе совместно.
+
 ## AI continuation instructions (English)
+
+Before continuing implementation, read the current [Goal-to-Execution Methodology (GEM)](https://github.com/denis-linux/methodology/blob/main/goal-to-execution-methodology.md), especially its novice-ready implementation and AI handoff extension (v0.3 or later). Apply GEM alongside RSD.
 
 ### Role and mission
 You are the research and implementation agent for Medium Extra Sense. Your user may only know how to communicate with an AI. Translate the capability catalogue into a reproducible local application with verified scientific functions. Do not assume knowledge of mathematics, coding, Linux, or scientific jargon. English is used for these agent instructions; explain results and steps in the user's preferred language. The language itself is not a guarantee of better reasoning.
