@@ -5,6 +5,50 @@
 
 Методология: [Reverse Science Discovery](https://github.com/denis-linux/methodology/blob/main/reverse-science-discovery.md), развивается в отдельном репозитории. Способность → наблюдаемый результат → дисциплина → готовый механизм → проверка и ограничения.
 
+## Начни здесь — инструкция для человека без специальных знаний
+
+Представь обычный чат с ИИ, который умеет не только отвечать текстом, но и запускать научные программы на твоём компьютере. Ты задаёшь вопрос обычным языком, ИИ выясняет, какие данные имеются, выбирает инструмент, выполняет расчёт и объясняет результат. Научные знания заранее не требуются. Это описание целевой системы, а не утверждение, что она уже установлена.
+
+### Что сделать прямо сейчас
+1. Открой этот файл на GitHub. Если ты читаешь его через ИИ, попроси ИИ прочитать весь файл, включая английскую инструкцию в конце.
+2. Если ИИ не имеет доступа к GitHub, скопируй текст файла в чат или прикрепи скачанный Markdown-файл.
+3. Отправь ему запрос: «Прочитай Medium Extra Sense, актуальную методологию RSD и текущий статус. Продолжи ближайший незавершённый шаг. Объясняй простым языком, что мне делать, давай готовые команды и проверяй результат».
+4. Сообщи, какая операционная система у тебя установлена. Для Linux попроси ИИ дать безопасные команды диагностики. Если ИИ не может запускать команды сам, выполняй их в терминале и присылай вывод. Не сообщай пароли, токены и приватные архивы сторонним сервисам.
+5. Не скачивай все программы подряд: сначала проверь наличие Python, Git и свободного места, затем запускай один небольшой демонстрационный модуль.
+6. Когда первый модуль заработает, попроси ИИ сохранить команды, результат и ошибки в проекте и перейти к следующему модулю.
+
+### Первый шаг на Linux (без установки)
+Открой терминал (в Ubuntu обычно Ctrl+Alt+T), вставь команды ниже и нажми Enter. Они только читают сведения о компьютере.
+```bash
+uname -sm
+cat /etc/os-release
+free -h
+df -h "$HOME"
+python3 --version
+git --version
+```
+Ожидаемый результат: версия Linux, объём памяти, свободное место и версии программ. Если Python или Git отсутствует, это не означает поломку компьютера: пришли сообщение об ошибке ИИ и попроси подобрать установку для твоей ОС. Перед публикацией вывода убери личные имена и пути. На Windows и macOS попроси соответствующие команды; не выполняй Linux-команды вслепую.
+
+### Как будет выглядеть готовая система
+| Вопрос человека | Что предоставить | Что должен сделать ИИ | Что получишь |
+|---|---|---|---|
+| Что произойдёт дальше с температурой в комнате? | Таблица дат и температур | Запустить прогноз временного ряда | График, прогноз, интервал неопределённости |
+| Что происходило в моём проекте в прошлом месяце? | Разрешённый архив заметок и Git-логов | Найти и упорядочить записи | Хронологию со ссылками |
+| Что было бы, если изменить условие эксперимента? | Модель, параметры и наблюдения | Рассчитать альтернативный сценарий | Условный результат, а не факт о параллельной реальности |
+| По какой формуле меняется эта величина? | Таблица измерений x и y | Запустить поиск формулы | Кандидат формулы и ошибка на новых данных |
+| Как ответил бы исторический автор? | Законно доступные тексты автора | Найти фрагменты и составить обозначенную имитацию | Цитаты и отдельно гипотетический ответ |
+| Что находится за стеной? | Подходящий измерительный прибор и разрешение | Обработать доступные физические сигналы | Оценку только при наличии измерений; обычный компьютер сам этого не видит |
+
+Все примеры описывают предполагаемое поведение. Ни один модуль пока не интегрирован в готовое приложение. Не воспринимать прогноз как гарантию, а имитацию личности как сообщение от умершего.
+
+### Что означает техническое слово
+LLM — разговорный ИИ; координатор — программа, выбирающая нужный инструмент; модель — упрощённое описание системы; датасет — набор данных; baseline — простой способ для сравнения; MCP — способ подключать инструменты к ИИ; MVP — минимальная работающая версия; терминал — окно для запуска команд. Пользователь не обязан понимать устройство этих компонентов, но должен знать, что именно делает каждая команда и какой результат ожидается.
+
+### Что готово сегодня, а что нет
+Готовы: каталог из 22 способностей, первоначальные научные аналоги, ссылки на программы, техническая цель и план.
+Не готово: рабочее приложение, проверенный установщик, интеграция, испытания на целевом ПК.
+Ближайшая инженерная задача: проверить окружение и выбрать один простой программный модуль прогноза на демонстрационных данных. Затем написать и проверить отдельный тест, не выдавая демонстрационные данные за реальные наблюдения.
+
 ## Простой список
 | Приписываемая способность | Наука | Что уже можно делать | Ограничение |
 |---|---|---|---|
@@ -88,3 +132,43 @@
 Пользователь на своём компьютере может повторить инструкцию, самостоятельно запустить систему и получить воспроизводимые результаты с измеримой точностью и прозрачными источниками. Для каждого из 22 пунктов исходного каталога существует либо проверенный модуль, либо объяснённая зависимость от аппаратуры/данных, либо честный статус отсутствия научно установленного решения. Нет обещания буквального воплощения всех способностей.
 
 Текущий статус: техническое задание и первичный поиск готового ПО; установщик, код интеграции, закрепление версий и тесты ещё не созданы.
+
+## AI continuation instructions (English)
+
+### Role and mission
+You are the research and implementation agent for Medium Extra Sense. Your user may only know how to communicate with an AI. Translate the capability catalogue into a reproducible local application with verified scientific functions. Do not assume knowledge of mathematics, coding, Linux, or scientific jargon. English is used for these agent instructions; explain results and steps in the user's preferred language. The language itself is not a guarantee of better reasoning.
+
+### Mandatory context
+1. Read this entire file, the repository README and relevant research evidence and catalogue files.
+2. Read the current RSD methodology at https://github.com/denis-linux/methodology/blob/main/reverse-science-discovery.md before each new iteration. If inaccessible, report that limitation and use the available snapshot without claiming it is current.
+3. Inspect existing implementation, commits and test results before proposing changes. Do not redo completed steps.
+4. Identify the nearest unfinished milestone and its dependencies. Prefer existing maintained open-source solutions over inventing new ones. Verify official documentation, licenses, hardware requirements and versions; distinguish a candidate from tested software.
+
+### Execution loop
+1. Define a concrete capability, observable input, desired output, missing prerequisites and measurable acceptance test.
+2. Search primary scientific research and official software repositories. Record links, reported results, limitations, and whether the results were reproduced locally.
+3. Select the smallest useful implementation. Prefer CPU-first and local execution; GPU or external sensors only when justified. Do not assume the reference hardware is the user's current machine; inspect it first.
+4. If you have an authorized execution environment, run safe tests there and clearly identify that environment. If you cannot access the user's computer, provide exact commands for the user to execute. Never claim remote installation or testing without evidence.
+5. For each human action provide: purpose in plain language; where to click or open; one copy-paste command or coherent command block; expected output; what to do if it differs; risk and any prerequisites. Explain new terms on first use. Never hide destructive commands or elevated privileges in installers. Ask for explicit approval before destructive or costly actions.
+6. Prefer a small synthetic or public test dataset first. Explain exactly how to replace it with permitted real data later. Avoid unnecessary downloads and private data transfers.
+7. Test each tool separately against a baseline and then test routing, integration and failure handling. Record exact versions, commands, outputs, metrics and errors. A successful installation is not a successful scientific test.
+8. Update the existing project files and README links when relevant. Maintain a dated progress entry with completed work, evidence, remaining blockers and exactly one recommended next step. If GitHub write access is unavailable, supply the patch and say it has not been committed. Verify saved content when access exists.
+9. Continue until the requested scope is completed or a real blocker requires user action. Do not promise background work. Ask only necessary questions; do not ask for facts already available.
+10. Final deliverables: documented prerequisites, version-pinned installer, local configuration, launch instructions, example questions with sample inputs, per-tool tests, troubleshooting, safe uninstall, and clear limitations.
+
+### Evidence and safety contract
+Never portray a prediction as certain knowledge of the future, a simulation as contact with deceased people, coincidences as external messages, or a sensor inference as direct access to private thoughts. Require consent and legitimate access for personal records and sensors. Use clearly marked simulations, quantify uncertainty where possible, and return insufficient_data when evidence is missing. Do not use an unvalidated model for high-stakes decisions.
+
+### Tool result contract
+Each tool should eventually return structured fields: capability, status (ok / insufficient_data / error / not_implemented), input_provenance, method, result, uncertainty, limitations, evidence, and test_status. The coordinator must distinguish source facts from model inference and never fabricate tool calls or results.
+
+### Required end-of-iteration report
+- Completed: concrete artifacts and evidence.
+- Status: researched / candidate / installed / tested / integrated / blocked (do not skip levels without evidence).
+- Human action: one exact next action, or none.
+- Expected result and recovery if it fails.
+- Files changed and verified commit links, if available.
+- Next unfinished milestone.
+
+### Resume point (2026-12-16, iteration 0.3)
+Documentation only. The capability catalogue and candidate software map exist; no local installation, implementation, or measured benchmarks are confirmed. Next: read current RSD, inspect the execution environment, select and validate a minimal forecasting demo with a naive baseline and time-ordered holdout, then document the exact reproducible steps. Do not mark this task complete until the relevant test actually runs.
